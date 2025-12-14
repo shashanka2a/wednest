@@ -5,7 +5,7 @@ import { Menu, Search, MapPin, ChevronDown, Camera, Utensils, Home as HomeIcon, 
 import { Logo } from '../components/Logo';
 import { VendorCard } from '../components/VendorCard';
 import { Vendor, VendorCategory, BudgetPlan, GeminiStatus } from '../types';
-import { generateBudgetPlan } from '../services/geminiService';
+import { generateBudgetPlan } from './actions';
 
 // --- DATA GENERATION & CONSTANTS ---
 
@@ -637,38 +637,6 @@ const BrowseView = ({ onBack, initialSearch = '', initialCity = '', initialCateg
           </div>
         )}
       </div>
-    </div>
-  );
-}
-
-// --- MAIN APP COMPONENT ---
-
-export default function Home() {
-  const [currentView, setCurrentView] = useState('home');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [selectedCity, setSelectedCity] = useState('');
-
-  const renderView = () => {
-    switch(currentView) {
-       case 'ai': return <AIPlannerView />;
-       case 'about': return <AboutView />;
-       case 'account': return <AccountView />;
-       default: return <BrowseView onBack={() => {}} initialCity={selectedCity} />;
-    }
-  };
-
-  return (
-    <div className="min-h-screen bg-gray-50 font-sans">
-       <Header 
-         mobileMenuOpen={mobileMenuOpen}
-         setMobileMenuOpen={setMobileMenuOpen}
-         currentView={currentView}
-         onNavigateHome={() => { setCurrentView('home'); setSelectedCity(''); }}
-         onNavigateAI={() => setCurrentView('ai')}
-         onNavigateAbout={() => setCurrentView('about')}
-         onNavigateAccount={() => setCurrentView('account')}
-       />
-       {renderView()}
     </div>
   );
 }

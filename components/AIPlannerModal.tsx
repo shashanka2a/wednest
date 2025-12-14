@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Bot, Loader2, Lightbulb } from 'lucide-react';
-import { generateBudgetPlan } from '../services/geminiService';
+import { generateBudgetPlan } from '../app/actions';
 import { BudgetPlan, GeminiStatus } from '../types';
 
 interface AIPlannerModalProps {
