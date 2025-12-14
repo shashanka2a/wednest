@@ -1,0 +1,1 @@
+// This file is deprecated. Logic has moved to services/geminiService.ts to support client-side preview.
