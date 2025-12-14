@@ -1,1 +1,0 @@
-// This file is deprecated. Logic has moved to app/page.tsx

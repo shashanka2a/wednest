@@ -1,0 +1,21 @@
+{
+  "node": {
+    "70f910decad419a35528552719f0acb374ee8d929f": {
+      "workers": {
+        "app/page": {
+          "moduleId": 57526,
+          "async": false,
+          "exportedName": "generateBudgetPlan",
+          "filename": "app/actions.ts"
+        }
+      },
+      "layer": {
+        "app/page": "action-browser"
+      },
+      "filename": "app/actions.ts",
+      "exportedName": "generateBudgetPlan"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "RbDyzADYhIqpEY3SSew3caPpjdi9K4NrJvdZZJyqaxE="
+}

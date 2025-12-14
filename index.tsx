@@ -1,1 +1,0 @@
-// This file is deprecated. Next.js uses app/layout.tsx and app/page.tsx

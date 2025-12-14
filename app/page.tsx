@@ -639,4 +639,129 @@ const BrowseView = ({ onBack, initialSearch = '', initialCity = '', initialCateg
       </div>
     </div>
   );
+};
+
+// --- MAIN PAGE COMPONENT ---
+export default function HomePage() {
+  const [currentView, setCurrentView] = useState<'home' | 'ai' | 'about' | 'account' | 'browse'>('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [browseFilters, setBrowseFilters] = useState<{ search?: string; city?: string; category?: string }>({});
+
+  const handleNavigateHome = () => {
+    setCurrentView('home');
+    setBrowseFilters({});
+  };
+
+  const handleNavigateAI = () => {
+    setCurrentView('ai');
+  };
+
+  const handleNavigateAbout = () => {
+    setCurrentView('about');
+  };
+
+  const handleNavigateAccount = () => {
+    setCurrentView('account');
+  };
+
+  const handleCityClick = (city: string) => {
+    setCurrentView('browse');
+    setBrowseFilters({ city });
+  };
+
+  const handleCategoryClick = (category: string) => {
+    setCurrentView('browse');
+    setBrowseFilters({ category });
+  };
+
+  const handleSearch = (search: string) => {
+    setCurrentView('browse');
+    setBrowseFilters({ search });
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Header
+        setMobileMenuOpen={setMobileMenuOpen}
+        mobileMenuOpen={mobileMenuOpen}
+        onNavigateHome={handleNavigateHome}
+        currentView={currentView}
+        onNavigateAI={handleNavigateAI}
+        onNavigateAbout={handleNavigateAbout}
+        onNavigateAccount={handleNavigateAccount}
+      />
+
+      {currentView === 'home' && (
+        <div className="min-h-screen">
+          {/* Hero Section */}
+          <section className="relative bg-gradient-to-br from-rose-50 via-white to-orange-50 py-20 md:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-rose-200/20 rounded-full blur-3xl -mr-48 -mt-48"></div>
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-orange-200/20 rounded-full blur-3xl -ml-48 -mb-48"></div>
+            
+            <div className="max-w-7xl mx-auto relative z-10 text-center">
+              <h1 className="text-5xl md:text-7xl font-serif font-bold text-gray-900 mb-6 leading-tight">
+                Your Dream Wedding,<br />Within Budget
+              </h1>
+              <p className="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                The premier wedding vendor marketplace for Tier-2 and Tier-3 cities in India
+              </p>
+              
+              {/* Search Bar */}
+              <div className="max-w-3xl mx-auto bg-white p-2 rounded-2xl shadow-2xl flex flex-col md:flex-row gap-2">
+                <div className="flex-1 relative">
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+                  <input
+                    type="text"
+                    placeholder="Search vendors..."
+                    className="w-full pl-12 pr-4 py-4 rounded-xl outline-none text-gray-700"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        handleSearch(e.currentTarget.value);
+                      }
+                    }}
+                  />
+                </div>
+                <button
+                  onClick={() => handleSearch('')}
+                  className="bg-rose-500 text-white px-8 py-4 rounded-xl font-semibold hover:bg-rose-600 transition shadow-lg"
+                >
+                  Search
+                </button>
+              </div>
+
+              {/* Category Pills */}
+              <div className="flex flex-wrap justify-center gap-3 mt-8">
+                {CATEGORIES.map(cat => (
+                  <button
+                    key={cat.name}
+                    onClick={() => handleCategoryClick(cat.name)}
+                    className={`px-6 py-3 rounded-full font-semibold transition-all flex items-center gap-2 ${
+                      cat.bg + ' ' + cat.color + ' hover:scale-105'
+                    }`}
+                  >
+                    <cat.icon size={20} />
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <PopularCities onCityClick={handleCityClick} />
+        </div>
+      )}
+
+      {currentView === 'ai' && <AIPlannerView />}
+      {currentView === 'about' && <AboutView />}
+      {currentView === 'account' && <AccountView />}
+      {currentView === 'browse' && (
+        <BrowseView
+          onBack={handleNavigateHome}
+          initialSearch={browseFilters.search}
+          initialCity={browseFilters.city}
+          initialCategory={browseFilters.category}
+        />
+      )}
+    </div>
+  );
 }
